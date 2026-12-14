@@ -1,0 +1,27 @@
+
+# Node
+node_modules/
+.npm-cache/
+dist/
+
+# .NET
+**/bin/
+**/obj/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+appsettings.Development.json
+secrets.json
+
+# IDE
+.vscode/
+.vs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

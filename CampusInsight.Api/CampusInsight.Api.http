@@ -1,0 +1,6 @@
+@CampusInsight.Api_HostAddress = http://localhost:5193
+
+GET {{CampusInsight.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

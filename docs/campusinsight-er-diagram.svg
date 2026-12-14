@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="930" viewBox="0 0 1440 930" role="img" aria-labelledby="title description">
+  <title id="title">CampusInsight ER Diagram — Current Application Tables</title>
+  <desc id="description">Entity relationship diagram showing batches, students, academic records, companies, and placements.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1b2850" flood-opacity=".09"/></filter>
+    <style>
+      .bg{fill:#f5f7fc}.title{font:700 30px Arial,sans-serif;fill:#202946}.subtitle{font:15px Arial,sans-serif;fill:#68738f}.card{fill:#fff;stroke:#dfe5f0;stroke-width:1.5;filter:url(#shadow)}.head{fill:#6657ce}.head2{fill:#3c75b9}.head3{fill:#23977c}.head4{fill:#bd7a39}.head5{fill:#8b5bb5}.entity{font:700 19px Arial,sans-serif;fill:white}.fields{font:14px Arial,sans-serif;fill:#34405c}.key{font:700 11px Arial,sans-serif;fill:#5d52bd}.line{fill:none;stroke:#7884a3;stroke-width:2.2}.rel{font:13px Arial,sans-serif;fill:#596681}.note{font:12px Arial,sans-serif;fill:#717c94}.pill{fill:#eeecff}.pilltext{font:700 11px Arial,sans-serif;fill:#6254c5}
+    </style>
+  </defs>
+  <rect class="bg" width="1440" height="930"/>
+  <text class="title" x="56" y="62">CampusInsight — Current Application ER Diagram</text>
+  <text class="subtitle" x="56" y="91">Tables currently read or changed by the frontend and API</text>
+
+  <!-- Relationships are drawn behind entities. -->
+  <path class="line" d="M360 390 H438"/>
+  <text class="rel" x="365" y="372">batch has many students · student batch optional</text>
+  <path class="line" d="M780 326 H880 V202 H950"/>
+  <text class="rel" x="797" y="307">one student · many semester records</text>
+  <path class="line" d="M780 476 H880 V539 H950"/>
+  <text class="rel" x="797" y="502">one student · many placement records</text>
+  <path class="line" d="M780 790 H850 V624 H950"/>
+  <text class="rel" x="792" y="719">optional company · many placements</text>
+
+  <!-- BATCHES -->
+  <g>
+    <rect class="card" x="55" y="315" width="305" height="220" rx="14"/>
+    <path class="head2" d="M69 315h277a14 14 0 0 1 14 14v40H55v-40a14 14 0 0 1 14-14z"/>
+    <text class="entity" x="78" y="350">BATCHES</text>
+    <rect class="pill" x="275" y="330" width="62" height="22" rx="11"/><text class="pilltext" x="287" y="345">LOOKUP</text>
+    <text class="key" x="78" y="398">PK</text><text class="fields" x="115" y="398">batch_id</text>
+    <text class="fields" x="115" y="429">batch_name</text>
+    <text class="fields" x="115" y="460">admission_year</text>
+    <text class="fields" x="115" y="491">graduation_year</text>
+  </g>
+
+  <!-- STUDENTS -->
+  <g>
+    <rect class="card" x="438" y="225" width="342" height="455" rx="14"/>
+    <path class="head" d="M452 225h314a14 14 0 0 1 14 14v42H438v-42a14 14 0 0 1 14-14z"/>
+    <text class="entity" x="462" y="260">STUDENTS</text>
+    <text class="key" x="462" y="315">PK</text><text class="fields" x="500" y="315">id (UUID)</text>
+    <text class="key" x="462" y="346">UK</text><text class="fields" x="500" y="346">student_code</text>
+    <text class="fields" x="500" y="377">full_name</text>
+    <text class="fields" x="500" y="408">batch_label</text>
+    <text class="fields" x="500" y="439">official_cgpa</text>
+    <text class="fields" x="500" y="470">backlogs</text>
+    <text class="fields" x="500" y="501">attendance_pct</text>
+    <text class="fields" x="500" y="532">gender</text>
+    <text class="key" x="462" y="563">FK</text><text class="fields" x="500" y="563">batch_id (optional)</text>
+    <text class="fields" x="500" y="594">created_at · updated_at</text>
+    <text class="fields" x="500" y="625">archived_at</text>
+    <text class="note" x="462" y="656">Archiving keeps the record in the database.</text>
+  </g>
+
+  <!-- ACADEMIC_RECORDS -->
+  <g>
+    <rect class="card" x="950" y="105" width="420" height="240" rx="14"/>
+    <path class="head3" d="M964 105h392a14 14 0 0 1 14 14v42H950v-42a14 14 0 0 1 14-14z"/>
+    <text class="entity" x="974" y="140">ACADEMIC_RECORDS</text>
+    <text class="key" x="974" y="191">PK</text><text class="fields" x="1012" y="191">id (UUID)</text>
+    <text class="key" x="974" y="222">FK</text><text class="fields" x="1012" y="222">student_id → students.id</text>
+    <text class="fields" x="1012" y="253">semester (1–8)</text>
+    <text class="fields" x="1012" y="284">sgpa · cgpa</text>
+    <text class="fields" x="1012" y="315">recorded_at · updated_at</text>
+    <text class="note" x="1190" y="315">Unique per student + semester</text>
+  </g>
+
+  <!-- PLACEMENTS -->
+  <g>
+    <rect class="card" x="950" y="430" width="420" height="250" rx="14"/>
+    <path class="head4" d="M964 430h392a14 14 0 0 1 14 14v42H950v-42a14 14 0 0 1 14-14z"/>
+    <text class="entity" x="974" y="465">PLACEMENTS</text>
+    <text class="key" x="974" y="516">PK</text><text class="fields" x="1012" y="516">placement_code</text>
+    <text class="key" x="974" y="547">FK</text><text class="fields" x="1012" y="547">student_id → students.id</text>
+    <text class="key" x="974" y="578">FK</text><text class="fields" x="1012" y="578">company_code → companies.company_code (optional)</text>
+    <text class="fields" x="1012" y="609">status · job_role</text>
+    <text class="fields" x="1012" y="640">salary_package_lpa · placement_date</text>
+  </g>
+
+  <!-- COMPANIES -->
+  <g>
+    <rect class="card" x="438" y="710" width="342" height="175" rx="14"/>
+    <path class="head5" d="M452 710h314a14 14 0 0 1 14 14v42H438v-42a14 14 0 0 1 14-14z"/>
+    <text class="entity" x="462" y="745">COMPANIES</text>
+    <text class="key" x="462" y="798">PK</text><text class="fields" x="500" y="798">company_code</text>
+    <text class="fields" x="500" y="829">company_name</text>
+    <text class="fields" x="500" y="860">industry · location</text>
+  </g>
+
+  <text class="note" x="56" y="905">PK = primary key · FK = foreign key · UK = unique key. Internship and event tables are omitted because current app workflows do not use them.</text>
+</svg>
